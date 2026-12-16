@@ -99,8 +99,11 @@ function matchScore(label, query) {
   if ((" " + n + " ").includes(" " + q + " ")) return 1;
   return 0;
 }
+// Mezi stejně dobrými shodami vede známější. Čtenost ještě nemáme, tak bereme předběžné
+// skóre z jazyků a záznamů — samotné jazyky by na „Svěrák" vybraly Jana místo Zdeňka.
+const preScore = p => wikiscore({ languages: p.languages, ids: p.ids, statements: p.statements, views: 0 }, CAL).score;
 const byRelevance = query => (a, b) =>
-  matchScore(b.name, query) - matchScore(a.name, query) || b.languages - a.languages || b.ids - a.ids;
+  matchScore(b.name, query) - matchScore(a.name, query) || preScore(b) - preScore(a) || b.languages - a.languages;
 
 // Najde nositele jména: ok = dají se změřit, rejected = nedají (zemřelí, cizinci, bez článku).
 // Hledá se i mezi všemi lidmi, abychom uměli říct „Karel Gott už nežije" místo tichého
@@ -118,8 +121,10 @@ const describe = p => p.name + (p.desc ? ` (${p.desc})` : "");
 // Koho změřit: { pick, others, note } nebo { error, others }
 function choose(name, { ok, rejected }) {
   const exact = p => norm(p.name) === norm(name);
-  // zadané celé jméno patří někomu, kdo neprojde — žádné nahrazování jmenovcem
-  if (!ok.length || (rejected.some(exact) && !ok.some(exact)))
+  // zadané celé jméno patří někomu, kdo neprojde — žádné nahrazování jmenovcem.
+  // Jen u víceslovného jména: samotné „Zeman" má ve Wikidatech i položku bez křestního jména.
+  const fullName = norm(name).includes(" ");
+  if (!ok.length || (fullName && rejected.some(exact) && !ok.some(exact)))
     return { error: notFoundMessage(name, rejected), others: ok.slice(0, 8) };
   const pick = ok[0];
   // známější nositel stejného jména, který neprošel (třeba „Gott" → Karel Gott)
