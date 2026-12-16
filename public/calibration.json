@@ -1,0 +1,344 @@
+{
+ "generated": "2026-12-16",
+ "population": 14012,
+ "sample": 2500,
+ "months": [
+  "202412",
+  "202611"
+ ],
+ "weights": {
+  "languages": 0.2,
+  "records": 0.5,
+  "readers": 0.3
+ },
+ "recordsMix": {
+  "ids": 0.75,
+  "statements": 0.25
+ },
+ "anchors": {
+  "languages": {
+   "lo": 1,
+   "hi": 84
+  },
+  "ids": {
+   "lo": 0,
+   "hi": 132
+  },
+  "statements": {
+   "lo": 9,
+   "hi": 286
+  },
+  "views": {
+   "lo": 0,
+   "hi": 21512
+  }
+ },
+ "ceilings": {
+  "languages": {
+   "qid": "Q29032",
+   "name": "Miloš Zeman",
+   "value": 84
+  },
+  "ids": {
+   "qid": "Q54545",
+   "name": "Martina Navrátilová",
+   "value": 132
+  },
+  "statements": {
+   "qid": "Q2004689",
+   "name": "Vlastimil Jansa",
+   "value": 286
+  },
+  "views": {
+   "qid": "Q2080040",
+   "name": "Petr Pavel",
+   "value": 21512
+  }
+ },
+ "medianScore": 35,
+ "below": [
+  0,
+  0,
+  0.2,
+  0.3,
+  0.4,
+  0.4,
+  0.4,
+  0.4,
+  0.6,
+  0.7,
+  1.2,
+  1.7,
+  2.5,
+  3.4,
+  4.8,
+  5.6,
+  7,
+  8.2,
+  9.4,
+  11.2,
+  12.7,
+  14.5,
+  16.5,
+  18.6,
+  20.5,
+  22.4,
+  25,
+  27.6,
+  29.6,
+  32.5,
+  34.9,
+  37.1,
+  39.5,
+  42.4,
+  45.2,
+  48.5,
+  51.3,
+  55,
+  58.3,
+  61.3,
+  64.2,
+  66.6,
+  69.4,
+  71.9,
+  74,
+  76,
+  77.8,
+  79.6,
+  81.2,
+  83,
+  84.6,
+  86.3,
+  87.2,
+  88.7,
+  89.8,
+  91,
+  92.2,
+  92.7,
+  93.4,
+  94,
+  94.4,
+  95.2,
+  96,
+  96.5,
+  96.9,
+  97.2,
+  97.4,
+  97.8,
+  98.2,
+  98.4,
+  98.5,
+  98.8,
+  98.9,
+  99,
+  99.2,
+  99.3,
+  99.4,
+  99.5,
+  99.5,
+  99.6,
+  99.8,
+  99.8,
+  99.8,
+  99.8,
+  99.8,
+  99.8,
+  99.9,
+  99.9,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100
+ ],
+ "top": [
+  {
+   "qid": "Q57434",
+   "name": "Václav Klaus",
+   "desc": "český politik a ekonom",
+   "score": 93
+  },
+  {
+   "qid": "Q54545",
+   "name": "Martina Navrátilová",
+   "desc": "americká tenistka české národnosti",
+   "score": 92
+  },
+  {
+   "qid": "Q29032",
+   "name": "Miloš Zeman",
+   "desc": "český politik",
+   "score": 90
+  },
+  {
+   "qid": "Q2080040",
+   "name": "Petr Pavel",
+   "desc": "český generál a politik",
+   "score": 87
+  },
+  {
+   "qid": "Q10819807",
+   "name": "Andrej Babiš",
+   "desc": "český politik a podnikatel slovenského původu",
+   "score": 87
+  },
+  {
+   "qid": "Q163557",
+   "name": "Pavel Kohout",
+   "desc": "český básník, dramatik, exilový spisovatel, filmový režisér, politický spisovatel a romanopisec",
+   "score": 87
+  },
+  {
+   "qid": "Q3377548",
+   "name": "Petr Fiala",
+   "desc": "český politik a politolog",
+   "score": 86
+  },
+  {
+   "qid": "Q169065",
+   "name": "Zdeněk Svěrák",
+   "desc": "český herec, dramatik a scenárista",
+   "score": 86
+  },
+  {
+   "qid": "Q295345",
+   "name": "Jaromír Jágr",
+   "desc": "český lední hokejista",
+   "score": 85
+  },
+  {
+   "qid": "Q483137",
+   "name": "Petr Čech",
+   "desc": "bývalý český fotbalový brankář",
+   "score": 85
+  },
+  {
+   "qid": "Q171295",
+   "name": "Pavel Nedvěd",
+   "desc": "český fotbalista a funkcionář",
+   "score": 84
+  },
+  {
+   "qid": "Q242302",
+   "name": "Ewa Farna",
+   "desc": "polsko-česká zpěvačka",
+   "score": 83
+  },
+  {
+   "qid": "Q316165",
+   "name": "Jan Švankmajer",
+   "desc": "český režisér, animátor a výtvarník",
+   "score": 83
+  },
+  {
+   "qid": "Q180581",
+   "name": "Milan Baroš",
+   "desc": "český fotbalista",
+   "score": 82
+  },
+  {
+   "qid": "Q287703",
+   "name": "Jan Saudek",
+   "desc": "český fotograf",
+   "score": 82
+  },
+  {
+   "qid": "Q504463",
+   "name": "Jan Svěrák",
+   "desc": "český filmový režisér, herec a scenárista",
+   "score": 80
+  },
+  {
+   "qid": "Q468412",
+   "name": "Jiřina Bohdalová",
+   "desc": "česká herečka",
+   "score": 79
+  },
+  {
+   "qid": "Q440954",
+   "name": "Anna Geislerová",
+   "desc": "česká herečka",
+   "score": 79
+  },
+  {
+   "qid": "Q312695",
+   "name": "Dominik Hašek",
+   "desc": "český hokejista, narozen v roce 1965",
+   "score": 79
+  },
+  {
+   "qid": "Q30812",
+   "name": "Petra Kvitová",
+   "desc": "česká tenistka",
+   "score": 79
+  },
+  {
+   "qid": "Q77589",
+   "name": "Dolly Buster",
+   "desc": "česká pornoherečka, režisérka a producentka",
+   "score": 79
+  },
+  {
+   "qid": "Q471209",
+   "name": "Jáchym Topol",
+   "desc": "český spisovatel a novinář",
+   "score": 79
+  },
+  {
+   "qid": "Q366671",
+   "name": "Jan Hammer",
+   "desc": "český hudební skladatel",
+   "score": 79
+  },
+  {
+   "qid": "Q918352",
+   "name": "Josef Koudelka",
+   "desc": "český fotograf",
+   "score": 79
+  },
+  {
+   "qid": "Q676173",
+   "name": "Bolek Polívka",
+   "desc": "český herec, mim, dramatik a scenárista",
+   "score": 78
+  },
+  {
+   "qid": "Q288578",
+   "name": "Helena Vondráčková",
+   "desc": "česká zpěvačka a herečka",
+   "score": 78
+  },
+  {
+   "qid": "Q463683",
+   "name": "Karel Roden",
+   "desc": "český herec",
+   "score": 78
+  },
+  {
+   "qid": "Q155880",
+   "name": "Mirek Topolánek",
+   "desc": "český politik",
+   "score": 78
+  },
+  {
+   "qid": "Q231036",
+   "name": "Martina Sáblíková",
+   "desc": "česká rychlobruslařka a cyklistka",
+   "score": 78
+  },
+  {
+   "qid": "Q272424",
+   "name": "Marta Kubišová",
+   "desc": "česká zpěvačka",
+   "score": 78
+  }
+ ]
+}
