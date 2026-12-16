@@ -138,9 +138,18 @@ button.ghost:hover{border-color:var(--faint)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* box Inspiruj.se — stejný jako v qrfight a cesi200 */
-.inspiruj-badge{margin:10px 22px 50px}
+.inspiruj-badge{margin:10px 22px 18px}
 .inspiruj-badge-link{display:block; max-width:560px; margin:0 auto; padding:26px clamp(20px,5vw,30px); background:#fff; border:1px solid #dedbd5; border-radius:16px; text-decoration:none; color:#1a1815; line-height:1.55; text-align:left}
 .inspiruj-badge-link:hover{color:#1a1815; border-color:#a6a199; text-decoration:none}
 .inspiruj-badge-logo{display:inline-flex; align-items:center; font-weight:500; font-size:1.375rem; letter-spacing:-.025em}
 .inspiruj-badge-logo svg{margin:0 3px; flex:none}
 .inspiruj-badge-text{display:block; margin-top:10px; font-size:1rem}
+
+/* Podpis AIdventu (den 17) — kopie z advent26/snippety/aidvent-podpis.html */
+.signature{margin:0 22px 50px; text-align:center}
+a.aidvent-signature{display:inline-flex; align-items:center; gap:.55rem; max-inline-size:100%; min-block-size:2.65rem; box-sizing:border-box; padding:.3rem .65rem; border:1px solid #d2c8b6; border-radius:.35rem; background:#f3ecdc; color:#1c1a17; font:600 .8125rem/1.2 system-ui,sans-serif; letter-spacing:normal; text-align:left; text-decoration:none; text-transform:none; vertical-align:middle}
+.aidvent-signature__mark{flex:none; color:#c4301c; font:italic 700 1.45rem/1 Caveat,"Segoe Print","Bradley Hand",cursive; transform:rotate(-8deg)}
+.aidvent-signature__credit{display:block; margin-top:.12rem; color:#52473d; font-size:.75rem; font-weight:400}
+a.aidvent-signature:hover{color:#1c1a17; text-decoration:none}
+a.aidvent-signature:hover .aidvent-signature__title{text-decoration:underline; text-underline-offset:.15em}
+a.aidvent-signature:focus-visible{outline:2px solid #c4301c; outline-offset:2px}
