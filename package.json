@@ -1,0 +1,10 @@
+{
+  "name": "wikifight",
+  "private": true,
+  "type": "module",
+  "description": "Wikiscore a Wikifight — známost žijících Čechů jen z dat Wikipedie a Wikidat",
+  "scripts": {
+    "calibrate": "node scripts/calibrate.js",
+    "start": "python3 -m http.server 8130 --directory public"
+  }
+}

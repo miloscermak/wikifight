@@ -1,0 +1,4 @@
+# Statický web bez build kroku — Netlify publikuje jen složku public/.
+[build]
+  publish = "public"
+  command = ""
