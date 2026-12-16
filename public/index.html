@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikifight — jak známý je kdo podle Wikipedie</title>
+<meta name="description" content="Wikiscore 1–100 a souboje osobností: známost žijících Čechů spočítaná jen z otevřených dat Wikipedie a Wikidat. Bez umělé inteligence.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wikifight — kdo je známější?">
+<meta property="og:description" content="Známost žijících Čechů jen z dat Wikipedie a Wikidat: wikiscore 1–100 a souboje dvou osobností.">
+<meta property="og:locale" content="cs_CZ">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot"></span> Wikifight · žijící Češi podle Wikipedie</div>
+    <h1>Jak <em>známý</em> je kdo?</h1>
+    <p class="lede">Známost spočítaná jen z otevřených dat Wikipedie a Wikidat, bez umělé inteligence: v kolika jazycích o člověku Wikipedie píše, v kolika katalozích a databázích je veden a kolik lidí jeho článek čte. Funguje pro žijící Čechy, kteří mají článek na české Wikipedii.</p>
+  </header>
+
+  <nav class="modes" aria-label="Režim">
+    <button type="button" class="mode" id="modeScore" aria-pressed="true">Wikiscore</button>
+    <button type="button" class="mode" id="modeFight" aria-pressed="false">Wikifight</button>
+  </nav>
+
+  <!-- ===== Wikiscore: jeden člověk ===== -->
+  <section id="paneScore" class="pane">
+    <form class="searchrow" id="formScore" autocomplete="off">
+      <label for="nameS" class="vh">Jméno</label>
+      <input type="text" id="nameS" placeholder="Zadej jméno, třeba Jaromír Jágr">
+      <button class="go" id="goS">Spočítat</button>
+    </form>
+    <div class="status" id="statusS" role="status"></div>
+
+    <article class="card result hide" id="resultS">
+      <div class="who">
+        <div class="fname" id="nameOutS"></div>
+        <div class="fmeta" id="metaS"></div>
+      </div>
+      <div class="bigscore"><span id="scoreS">—</span><small>/100</small></div>
+      <p class="rank" id="rankS"></p>
+      <div class="axes" id="axesS"></div>
+      <div class="spark-wrap">
+        <div class="spark-lab">Čtenost na české Wikipedii po měsících (bez botů)</div>
+        <div class="spark" id="sparkS"></div>
+        <div class="spark-ends" id="sparkEndsS"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="ghost" id="challengeS">Vyzvat na souboj →</button>
+        <button type="button" class="ghost" id="copyS">Kopírovat odkaz</button>
+      </div>
+    </article>
+    <div class="cands hide" id="candsS"></div>
+
+    <section class="toplist" id="topBox">
+      <h2>Nejvyšší wikiscore</h2>
+      <ol id="topList"></ol>
+      <p class="note" id="topNote"></p>
+    </section>
+  </section>
+
+  <!-- ===== Wikifight: souboj dvou ===== -->
+  <section id="paneFight" class="pane hide">
+    <form id="formFight" autocomplete="off">
+      <div class="lineup">
+        <div class="side">
+          <label for="nameA">Vyzyvatel A</label>
+          <input type="text" id="nameA" placeholder="např. Miloš Zeman">
+          <select id="pickA" aria-label="Upřesnit vyzyvatele A"></select>
+          <div class="hint" id="hintA"></div>
+        </div>
+        <div class="vsmid"><span>VS</span></div>
+        <div class="side">
+          <label for="nameB">Vyzyvatel B</label>
+          <input type="text" id="nameB" placeholder="např. Andrej Babiš">
+          <select id="pickB" aria-label="Upřesnit vyzyvatele B"></select>
+          <div class="hint" id="hintB"></div>
+        </div>
+      </div>
+      <div class="runrow">
+        <button class="go" id="goF">Utkat se</button>
+        <span class="status" id="statusF" role="status"></span>
+      </div>
+    </form>
+    <div class="examples" id="examples"><span>Zkus:</span></div>
+
+    <div class="arena hide" id="arena">
+      <div class="card fighter" id="cardA"></div>
+      <div class="vs">×</div>
+      <div class="card fighter" id="cardB"></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div class="axiswins hide" id="axisWins"></div>
+    <div class="actions center hide" id="fightActions">
+      <button type="button" class="ghost" id="copyF">Kopírovat odkaz na souboj</button>
+    </div>
+  </section>
+
+  <section class="method">
+    <h2>Jak se wikiscore počítá</h2>
+    <p>Wikiscore má stupnici od 1 do 100 a skládá se ze tří os. Každá se počítá logaritmicky, protože rozdíl mezi jedním a deseti jazyky je stejně velký skok jako mezi deseti a sto.</p>
+    <ul class="axislist">
+      <li><i class="c-lang"></i><b>Jazyky (20 %)</b> — v kolika jazykových verzích Wikipedie má člověk článek. Měří, jak daleko za hranice se jeho jméno dostalo.</li>
+      <li><i class="c-rec"></i><b>Záznamy (50 %)</b> — v kolika katalozích, knihovnách a databázích je veden (národní knihovny, filmové a sportovní databáze, autoritní soubory) a kolik údajů o něm mají Wikidata. Měří trvalou stopu.</li>
+      <li><i class="c-read"></i><b>Čtenost (30 %)</b> — medián měsíční čtenosti článku na české Wikipedii za posledních 24 celých měsíců, bez botů. Medián, aby jedna aféra nebo úmrtí v rodině nepřebily dva roky běžného zájmu.</li>
+    </ul>
+    <p id="calibText">Stupnice je zkalibrovaná na všech žijících občanech ČR s článkem na české Wikipedii. Dno každé osy je nejnižší běžná hodnota v této populaci, strop je nejvyšší hodnota, jakou má některý žijící Čech. Stovku by tedy dostal jen ten, kdo by byl nejlepší ve všech třech osách zároveň.</p>
+    <p><b>Koho jde změřit.</b> Jen žijící lidi s občanstvím ČR (podle Wikidat), kteří mají článek na české Wikipedii. Zemřelí a cizinci neprojdou. Měří se doložená stopa ve veřejných datech, ne obliba ani kvalita: dobře zdokumentovaná vědkyně může porazit populárního youtubera bez článku.</p>
+    <p class="note">Data se stahují živě z <a href="https://www.wikidata.org/">Wikidat</a> a z <a href="https://pageviews.wmcloud.org/">statistik čtenosti Wikimedie</a>. Metodika vychází ze žebříčku <a href="https://cesi200.inspiruj.se/">Nejslavnější žijící Češi</a>, kde se stejná data porovnávají i se znalostí jazykových modelů.</p>
+  </section>
+</div>
+
+<aside class="inspiruj-badge" aria-label="O projektu Inspiruj.se">
+  <a class="inspiruj-badge-link" href="https://inspiruj.se" target="_blank" rel="noopener noreferrer">
+    <span class="inspiruj-badge-logo" aria-label="Inspiruj.se">inspiruj<svg width="15" height="15" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="#EBB417"/></svg>se</span>
+    <span class="inspiruj-badge-text">Tento web je projektem Inspiruj.se. Přemýšlíme, píšeme a mluvíme o&nbsp;tom, jak používat nebo nepoužívat AI. Od roku 2023 prošlo našimi masterclassy, workshopy a&nbsp;přednáškami přes 14&nbsp;000 lidí. Inspirujeme ty, kteří chtějí rozumět éře AI.</span>
+  </a>
+</aside>
+</body>
+</html>

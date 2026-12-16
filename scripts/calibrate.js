@@ -24,14 +24,19 @@ const CONCURRENCY = 4;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
+// POST, ne GET: dávka 400 QID se do adresy nevejde (HTTP 431). Tady v Node na CORS nezáleží;
+// web v prohlížeči posílá jen pár QID a zůstává u prostého GET.
 async function sparql(query) {
   for (let attempt = 1; ; attempt++) {
-    const r = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(query),
-      { headers: { "User-Agent": UA, Accept: "application/sparql-results+json" } });
+    const r = await fetch("https://query.wikidata.org/sparql", {
+      method: "POST",
+      headers: { "User-Agent": UA, Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ query, format: "json" }),
+    });
     if (r.ok) return (await r.json()).results.bindings;
     if (attempt >= 5) throw new Error("SPARQL " + r.status);
     log("SPARQL", r.status, "— zkusím znovu");
-    await sleep(5000 * attempt);
+    await sleep(r.status === 429 ? 15000 * attempt : 5000 * attempt);
   }
 }
 
@@ -92,7 +97,8 @@ async function topListTitles(months) {
 /* ---------- 4. čtenost (s cache a opakováním; výpadek ≠ nula) ---------- */
 async function fetchViews(people, months) {
   const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
-  const key = p => months[0] + "-" + months[23] + ":" + p.cs;
+  // klíčem je celá adresa dotazu — změna rozsahu nebo agenta cache sama zneplatní
+  const key = p => viewsUrl(p.cs, months);
   const todo = people.filter(p => !(key(p) in cache));
   log("čtenost: v cache", people.length - todo.length, "zbývá stáhnout", todo.length);
   let done = 0, failed = 0;

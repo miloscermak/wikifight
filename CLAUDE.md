@@ -45,6 +45,8 @@ Tři osy, každá logaritmicky mezi dnem a stropem → 0–1, vážený průměr
 - Stupnice je **absolutní** (pevné kotvy z kalibrace), ne relativní vůči tomu, kdo se zrovna hledá.
 - „Známější než X %" = tabulka `below[skóre]` z náhodného vzorku 2 500 lidí s čteností.
 - ⚡ špička: když maximum měsíce ≥ 4× medián, ukáže se u čtenosti měsíc špičky.
+- Známá vada: strop počtu údajů drží šachista Vlastimil Jansa (286) — Wikidata ukládají každé
+  ELO hodnocení jako samostatný údaj. Dílčí osa má jen 12,5 % váhy, proto zatím ponecháno.
 
 ## Kalibrace (`npm run calibrate`)
 
@@ -80,7 +82,10 @@ Výběr kandidáta (`choose()` v `app.js`): když zadané celé jméno patří n
 - Člověk s víc daty narození vrací víc řádků → vždy slučovat podle QID.
 - **Výpadek ≠ nula.** Pageviews 404 = opravdu nulová čtenost; 429/5xx/síť = výpadek → web
   skóre neukáže a řekne „zkus to za chvíli", kalibrace takového člověka vynechá.
-- Rozsah čtenosti končí **minulým** měsícem (běžící měsíc API vrací neúplný).
+- Rozsah čtenosti končí **minulým** měsícem (běžící měsíc API vrací neúplný) a konec musí být
+  **poslední den měsíce** (`…1130`), ne `…1101` — jinak API vrátí poslední měsíc jen za jeden den.
+- Kalibrace posílá SPARQL přes **POST** (dávka 400 QID by v GET adrese skončila HTTP 431);
+  web v prohlížeči zůstává u GET (posílá max. ~36 QID).
 - Změna vzorce → upravit `score.js` a **přepočítat kalibraci**, jinak top 30 a percentily nesedí.
 - Komentáře česky, názvy proměnných anglicky, commity anglicky v imperativu.
 

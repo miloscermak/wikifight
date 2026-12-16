@@ -44,10 +44,14 @@ export function viewsMonths(now = new Date()) {
   return months; // ["202412", …, "202611"]
 }
 
-// Čtenost bez botů (agent „user") na české Wikipedii, měsíční součty
+// Čtenost bez botů (agent „user") na české Wikipedii, měsíční součty.
+// Konec rozsahu musí být POSLEDNÍ den měsíce: s koncem „…01" API vrátí poslední měsíc
+// jen za jeden den (Jágr 11/2026: 234 místo 6 813 zobrazení).
 export function viewsUrl(csTitle, months) {
+  const last = months[months.length - 1];
+  const lastDay = new Date(Date.UTC(+last.slice(0, 4), +last.slice(4), 0)).getUTCDate();
   return "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/cs.wikipedia/all-access/user/"
-    + encodeURIComponent(csTitle) + "/monthly/" + months[0] + "01/" + months[months.length - 1] + "01";
+    + encodeURIComponent(csTitle) + "/monthly/" + months[0] + "01/" + last + lastDay;
 }
 
 // Z odpovědi API udělá řadu 24 čísel. Chybějící měsíc (článek ještě neexistoval,
