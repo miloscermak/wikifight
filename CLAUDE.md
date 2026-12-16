@@ -98,6 +98,9 @@ Odkaz se po výpočtu přepíše přes `history.replaceState`.
 
 - Repo: https://github.com/miloscermak/wikifight (veřejné)
 - Netlify projekt `wikifightcz` → https://wikifightcz.netlify.app (publish `public/`)
+- Netlify je napojený na GitHub: `git push` do `main` = automatické nasazení.
+- Patička nese box Inspiruj.se a podpis AIdventu 2026, den 17 (článek `~/ai/advent26/dny/17.md`).
+  Styly podpisu jsou v `styles.css`, ne inline (CSP).
 
 ## Otevřené úkoly
 
